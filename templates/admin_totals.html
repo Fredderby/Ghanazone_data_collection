@@ -1,0 +1,27 @@
+{% extends "admin_base.html" %}
+{% block title %}Totals{% endblock %}
+{% block content %}
+<header class="admin-head">
+  <span class="eyebrow">Executive summary</span>
+  <h1>Totals</h1>
+  <p>Grand totals across every submission — no breakdown by zone, region or division.</p>
+</header>
+
+<p class="kpi-meta">
+  Aggregated from <strong>{{ submissions }}</strong> submission{{ "" if submissions == 1 else "s" }}.
+</p>
+
+{% for group in groups %}
+<section class="admin-section kpi-section" aria-labelledby="kpi-group-{{ loop.index }}">
+  <div class="admin-section-head"><h2 id="kpi-group-{{ loop.index }}">{{ group.title }}</h2></div>
+  <div class="kpi-grid">
+    {% for metric in group.metrics %}
+    <article class="kpi-card" data-field="{{ metric.field }}">
+      <span class="kpi-label">{{ metric.label }}</span>
+      <strong class="kpi-value">{{ "{:,}".format(metric.value) }}</strong>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

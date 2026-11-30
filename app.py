@@ -58,6 +58,55 @@ def _row_grand(row):
     return _row_in_person(row) + _row_online(row)
 
 
+TOTALS_GROUPS = (
+    (
+        "Organization",
+        (
+            ("Number of church Locations", "total_locations"),
+            ("Number of Pastors", "total_pastors"),
+            ("Church workers (Brothers)", "workers_brothers"),
+            ("Church workers (Sisters)", "workers_sisters"),
+        ),
+    ),
+    (
+        "Attendance",
+        (
+            ("Adults — Male", "adults_m"),
+            ("Adults — Female", "adults_f"),
+            ("Youths — Male", "youths_m"),
+            ("Youths — Female", "youths_f"),
+            ("YPF — Male", "ypf_m"),
+            ("YPF — Female", "ypf_f"),
+            ("Children — Male", "children_b"),
+            ("Children — Female", "children_g"),
+        ),
+    ),
+    (
+        "Online Attendees",
+        (
+            ("Online Attendees — Male", "online_m"),
+            ("Online Attendees — Female", "online_f"),
+        ),
+    ),
+)
+
+
+def _totals_groups(rows):
+    """Grand totals per requested field across all rows, grouped; no zone/region/division breakdown."""
+    groups = []
+    for title, metrics in TOTALS_GROUPS:
+        cards = [
+            {
+                "label": label,
+                "field": field,
+                "value": sum(int(row.get(field) or 0) for row in rows),
+            }
+            for label, field in metrics
+        ]
+        groups.append({"title": title, "metrics": cards})
+    return groups
+
+
 def _country_summary(rows):
     summary = []
     for country in COUNTRIES:
@@ -164,6 +213,17 @@ def admin_dashboard():
         defaulters=_defaulters(rows),
         recent=rows[:5],
         grand=_row_grand,
+    )
+
+
+@app.route("/admin/totals")
+@admin_required
+def admin_totals():
+    rows = db.fetch_submissions()
+    return render_template(
+        "admin_totals.html",
+        groups=_totals_groups(rows),
+        submissions=len(rows),
     )
 
 

@@ -22,6 +22,7 @@
         <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">Overview</a>
         <a href="{{ url_for('admin_defaulters') }}" class="{% if request.endpoint == 'admin_defaulters' %}active{% endif %}">Defaulters</a>
         <a href="{{ url_for('admin_submissions') }}" class="{% if request.endpoint in ('admin_submissions', 'admin_delete_submission') %}active{% endif %}">Submission report</a>
+        <a href="{{ url_for('admin_totals') }}" class="{% if request.endpoint == 'admin_totals' %}active{% endif %}">Totals</a>
       </nav>
 
       <a class="admin-logout" href="{{ url_for('admin_logout') }}">Sign out →</a>

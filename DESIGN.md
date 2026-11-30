@@ -77,7 +77,7 @@ Assumption: "church workers (brothers and sisters)" is two inputs (Brothers, Sis
 
 ## Admin subsystem (added later)
 - Session-based login at `/admin/login` using `ADMIN_USER` / `ADMIN_PASSWORD` from `.env` and `SECRET_KEY` for signed cookies.
-- Protected pages: `/admin` dashboard (totals, per-country summary, recent reports), `/admin/defaulters` (countries among Sierra Leone/Ghana/Liberia absent from submissions), `/admin/submissions` (report table with delete buttons).
+- Protected pages: `/admin` dashboard (totals, per-country summary, recent reports), `/admin/totals` (executive KPI cards with grand totals of each requested field across all submissions, no breakdown), `/admin/defaulters` (countries among Sierra Leone/Ghana/Liberia absent from submissions), `/admin/submissions` (report table with delete buttons).
 - `/submissions` redirects to admin login; report data is no longer public.
 - `db.delete_submission(id)` performs a parameterized delete; the UI uses a POST-only route behind a confirmation dialog.
 - The public form links to the admin panel directly below it.
